@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV-HoDangKhoa</title>
+  </head>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: var(--font-sans);
+    }
+    .cv {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: #1a3c6e;
+      color: #fff;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      object-fit: cover;
+      display: block;
+    }
+    .sidebar-name {
+      font-size: 17px;
+      font-weight: 500;
+      text-align: center;
+      color: #fff;
+    }
+    .sidebar-title {
+      font-size: 12px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.5;
+    }
+
+    .divider {
+      border: none;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    .contact-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .skill-item {
+      margin-bottom: 8px;
+    }
+    .skill-name {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 3px;
+    }
+    .skill-bar-bg {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+    }
+    .skill-bar-fill {
+      height: 4px;
+      background: #e07b39;
+      border-radius: 2px;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 5px;
+    }
+    .lang-level {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .main {
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a3c6e;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 2px solid #e07b39;
+      padding-bottom: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .about-text {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    .edu-item,
+    .exp-item {
+      margin-bottom: 0.75rem;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .item-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    .item-date {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .item-sub {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+    .item-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+    .item-desc ul {
+      padding-left: 1rem;
+    }
+    .item-desc li {
+      margin-bottom: 2px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cert-card {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 8px 10px;
+    }
+    .cert-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    .cert-issuer {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    .project-item {
+      background: var(--color-background-secondary);
+      border-left: 3px solid #e07b39;
+      border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .project-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    .project-stack {
+      font-size: 11px;
+      color: #1a3c6e;
+      margin-top: 2px;
+    }
+    .project-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-size: 11px;
+      background: #e07b391a;
+      color: #e07b39;
+      border-radius: 4px;
+      padding: 2px 8px;
+      border: 0.5px solid #e07b3940;
+    }
+    .tag-blue {
+      background: #1a3c6e1a;
+      color: #1a3c6e;
+      border-color: #1a3c6e40;
+    }
+  </style>
+
+  <body>
+    <div class="cv">
+      <aside class="sidebar">
+        <div class="avatar-wrap">
+          <img
+            class="avatar"
+            src="./anhCV.jpg"
+            alt="Hồ Đăng Khoa"
+            id="avatarImg"
+          />
+          <div class="sidebar-name">Hồ Đăng Khoa</div>
+          <div class="sidebar-title">
+            Fullstack Developer Fresher<br />Laravel · React
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div>
+          <div class="sidebar-section-label">Liên hệ</div>
+          <div class="contact-item">
+            <svg
+              class="contact-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            khoa0z0x0z@gmail.com
+          </div>
+          <div class="contact-item">
+            <svg
+              class="contact-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.77 19.79 19.79 0 01.1 1.14 2 2 0 012.11 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+              />
+            </svg>
+            +84 348 657 266
+          </div>
+          <div class="contact-item">
+            <svg
+              class="contact-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            TP. Hồ Chí Minh
+          </div>
+          <div class="contact-item">
+            <svg
+              class="contact-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"
+              />
+            </svg>
+            github.com/khoa0z0x0z
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+              />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            linkedin.com/in/khoa-ho-dang-305aa737a
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div>
+          <div class="sidebar-section-label">Kỹ năng</div>
+          <div class="skill-item">
+            <div class="skill-name">PHP / Laravel</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">React.js</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 60%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">MySQL</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 65%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">JavaScript ES6+</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 60%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Git / GitHub</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 65%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Linux / CLI</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 50%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Docker (cơ bản)</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 35%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Tailwind CSS</div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div>
+          <div class="sidebar-section-label">Ngôn ngữ</div>
+          <div class="lang-item">
+            <span>Tiếng Việt</span><span class="lang-level">Bản ngữ</span>
+          </div>
+          <div class="lang-item">
+            <span>Tiếng Anh</span
+            ><span class="lang-level">Đọc tài liệu kỹ thuật</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section>
+          <div class="section-title">Giới thiệu</div>
+          <p class="about-text">
+            Sinh viên năm 3 ngành Công Nghệ Thông Tin, đang xây dựng nền tảng
+            Fullstack với trọng tâm <strong>Laravel</strong> và
+            <strong>React</strong>. Có kinh nghiệm xây dựng REST API với Laravel
+            Sanctum, thiết kế giao diện với React Hooks và Tailwind CSS. Đang
+            tích cực học tập và tìm kiếm cơ hội thực tập
+            <strong>Fullstack / Junior Backend Developer .</strong>
+          </p>
+        </section>
+
+        <section>
+          <div class="section-title">Học vấn</div>
+          <div class="edu-item">
+            <div class="item-header">
+              <div class="item-title">Cử nhân Công Nghệ Thông Tin</div>
+              <div class="item-date">2023 – 2027</div>
+            </div>
+            <div class="item-sub">
+              Trường đại học Sư phạm Thành phố Hồ Chí Minh
+            </div>
+            <div class="item-desc">
+              Chuyên ngành: Web development · GPA: [3.43/4.0]
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">Dự án nổi bật</div>
+
+          <div class="project-item">
+            <div class="project-title">
+              ShopLaravel — Web bán hàng Fullstack
+            </div>
+            <div class="project-stack">
+              Laravel 11 · React 18 · MySQL · Tailwind CSS · Laravel Sanctum
+            </div>
+            <div class="project-desc">
+              Hệ thống e-commerce hoàn chỉnh gồm xác thực người dùng
+              (JWT/Sanctum), quản lý sản phẩm CRUD, giỏ hàng, đặt hàng và admin
+              panel. Deploy thử nghiệm trên VPS với Nginx.
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-title">Portfolio Website — GitHub Pages</div>
+            <div class="project-stack">
+              React · Tailwind CSS · GitHub Actions CI/CD
+            </div>
+            <div class="project-desc">
+              Trang portfolio cá nhân responsive, tự động deploy qua GitHub
+              Actions khi push code. Gồm 4 section: Giới thiệu, Dự án, Chứng
+              chỉ, Liên hệ.
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">Chứng chỉ</div>
+          <div class="cert-grid">
+            <div class="cert-card">
+              <div class="cert-name">Google IT Support Professional</div>
+              <div class="cert-issuer">Coursera · Google · 2024</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-name">Git & GitHub: Complete Guide</div>
+              <div class="cert-issuer">Udemy · 2025</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-name">PHP for Beginners</div>
+              <div class="cert-issuer">Laracasts · 2025</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">Công nghệ & công cụ</div>
+          <div style="margin-bottom: 6px">
+            <div
+              style="
+                font-size: 11px;
+                color: var(--color-text-secondary);
+                margin-bottom: 4px;
+              "
+            >
+              Backend
+            </div>
+            <div class="tag-list">
+              <span class="tag tag-blue">PHP</span>
+              <span class="tag tag-blue">Laravel</span>
+              <span class="tag tag-blue">Eloquent ORM</span>
+              <span class="tag tag-blue">Laravel Sanctum</span>
+              <span class="tag tag-blue">REST API</span>
+              <span class="tag tag-blue">MySQL</span>
+            </div>
+          </div>
+          <div style="margin-bottom: 6px; margin-top: 10px">
+            <div
+              style="
+                font-size: 11px;
+                color: var(--color-text-secondary);
+                margin-bottom: 4px;
+              "
+            >
+              Frontend
+            </div>
+            <div class="tag-list">
+              <span class="tag">React.js</span>
+              <span class="tag">JavaScript ES6+</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Axios</span>
+              <span class="tag">React Router</span>
+              <span class="tag">HTML5 / CSS3</span>
+            </div>
+          </div>
+          <div style="margin-top: 10px">
+            <div
+              style="
+                font-size: 11px;
+                color: var(--color-text-secondary);
+                margin-bottom: 4px;
+              "
+            >
+              DevOps & Tools
+            </div>
+            <div class="tag-list">
+              <span class="tag tag-blue">Git / GitHub</span>
+              <span class="tag tag-blue">Linux CLI</span>
+              <span class="tag tag-blue">Docker</span>
+              <span class="tag tag-blue">Nginx</span>
+              <span class="tag tag-blue">VS Code</span>
+              <span class="tag tag-blue">Trello / Notion</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const img = document.getElementById("avatarImg");
+      img.onerror = function () {
+        this.style.display = "none";
+        const wrap = this.parentElement;
+        const placeholder = document.createElement("div");
+        placeholder.style.cssText =
+          "width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:500;color:#fff;border:3px solid rgba(255,255,255,0.3);flex-shrink:0";
+        placeholder.textContent = "HK";
+        wrap.insertBefore(placeholder, this);
+      };
+    </script>
+  </body>
+</html>
